@@ -1,0 +1,1234 @@
+﻿<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animator Portfolio | Park Jihoon</title>
+  <meta name="description" content="애니메이터 박지훈 포트폴리오">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475467;
+      --line: #d8e4f6;
+      --brand: #0b6cff;
+      --brand2: #11b8b0;
+      --radius: 20px;
+      --shadow: 0 12px 28px rgba(2, 8, 23, .11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: "Manrope", "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at 10% 10%, #deecff 0%, transparent 30%),
+        radial-gradient(circle at 90% 5%, #dafcf5 0%, transparent 28%),
+        linear-gradient(180deg, #f8fbff, #eef4fb);
+      overflow-x: hidden;
+    }
+
+    .grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(15, 23, 42, .045) .6px, transparent .6px);
+      background-size: 5px 5px;
+      opacity: .26;
+      z-index: -1
+    }
+
+    .container {
+      width: min(1120px, 92vw);
+      margin: 0 auto
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e6edf8;
+      background: rgba(248, 251, 255, .85)
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: .02em;
+      font-size: 1.04rem;
+      color: var(--ink);
+      text-decoration: none
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-size: .9rem;
+      font-weight: 700;
+      border: 1px solid #d6e4f7;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff;
+      transition: .2s
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(120deg, var(--brand), var(--brand2));
+      transform: translateY(-1px)
+    }
+
+    .hero {
+      padding: 86px 0 52px
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px
+    }
+
+    .hero-card {
+      border: 1px solid #d8e6f8;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .97));
+      box-shadow: var(--shadow);
+      padding: 30px
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--brand);
+      font-size: .82rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      font-weight: 700
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 3.2vw, 2.25rem);
+      line-height: 1.22;
+      letter-spacing: -.03em;
+      margin-bottom: 16px
+    }
+
+    .highlight {
+      background: linear-gradient(110deg, var(--brand), var(--brand2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .highlight-name {
+      display: inline-block;
+      font-size: 1.12em;
+      line-height: 1.05;
+      font-weight: 800;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 18px
+    }
+
+    .pill-list {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+      flex-wrap: wrap
+    }
+
+    .pill-list li {
+      font-size: .82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: #0f4eb6;
+      border: 1px solid #d4e3f9;
+      background: #f7faff
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .metric {
+      border: 1px solid #dae7f8;
+      border-radius: 16px;
+      background: #fff;
+      padding: 14px
+    }
+
+    .metric strong {
+      font-size: 1.45rem;
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .metric span {
+      font-size: .9rem;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    section {
+      padding: 54px 0
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 16px
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      letter-spacing: -.02em
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    .about-card,
+    .skills-wrap,
+    .contact-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow)
+    }
+
+    .about-card {
+      padding: 24px
+    }
+
+    .about-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .about-item {
+      border: 1px solid #dae6f7;
+      border-radius: 14px;
+      background: #fff;
+      padding: 14px
+    }
+
+    .about-item h3 {
+      font-size: 1rem;
+      margin-bottom: 5px
+    }
+
+    .about-item p {
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px
+    }
+
+    .filter-btn {
+      border: 1px solid #d5e3f7;
+      background: #fff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: .86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(120deg, var(--brand), var(--brand2))
+    }
+
+    /* 1차 카테고리 버튼 */
+    #categoryFilters .filter-btn {
+      padding: 9px 16px;
+      font-size: .9rem;
+      font-weight: 800;
+      border-width: 1.5px;
+      box-shadow: 0 3px 10px rgba(11, 108, 255, .08);
+    }
+
+    #categoryFilters .filter-btn.active {
+      box-shadow: 0 8px 18px rgba(11, 108, 255, .22);
+      transform: translateY(-1px);
+    }
+
+    /* Spine 하위(2차) 카테고리 버튼 */
+    #spineSubFilters {
+      margin-top: -2px;
+      margin-bottom: 14px;
+      padding: 8px;
+      border: 1px dashed #c6d8f5;
+      border-radius: 14px;
+      background: #f5f9ff;
+    }
+
+    #spineSubFilters .filter-btn {
+      padding: 6px 12px;
+      font-size: .82rem;
+      font-weight: 700;
+      border-style: dashed;
+      border-color: #bdd0ef;
+      color: #415069;
+      background: #fff;
+    }
+
+    #spineSubFilters .filter-btn.active {
+      border-style: solid;
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(120deg, var(--brand), var(--brand2));
+      box-shadow: 0 8px 18px rgba(11, 108, 255, .22);
+    }
+
+    .count-line {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 6px
+    }
+
+    .project-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    .project-grid.grouped {
+      display: block;
+    }
+
+    .group-section {
+      margin-top: 1.25rem;
+      padding-top: 0;
+    }
+
+    .group-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f4eb6;
+      margin: 0 0 10px;
+    }
+
+    .group-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .media-card {
+      border: 1px solid #dae6f8;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease;
+      cursor: pointer
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px)
+    }
+
+    .media {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      background: #e9f1fb
+    }
+
+    .meta {
+      padding: 11px 12px 14px;
+      border-top: 1px solid #e7eef9
+    }
+
+    .meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px
+    }
+
+    .meta h3 {
+      font-size: .94rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .badge {
+      font-size: .72rem;
+      font-weight: 800;
+      color: #0f4eb6;
+      border: 1px solid #cfe0f9;
+      background: #f3f8ff;
+      border-radius: 999px;
+      padding: 3px 8px;
+      flex: none
+    }
+
+    .path {
+      color: var(--muted);
+      font-size: .79rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .empty-state {
+      border: 1px dashed #cddcf4;
+      border-radius: 16px;
+      background: #fafdff;
+      color: #52607a;
+      text-align: center;
+      padding: 22px 14px;
+      margin-top: 14px;
+      display: none
+    }
+
+    .more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px
+    }
+
+    .more-btn {
+      border: 1px solid #d5e3f7;
+      background: #fff;
+      color: #344054;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: .86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .more-btn:hover {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(120deg, var(--brand), var(--brand2))
+    }
+
+    .media-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .78);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease
+    }
+
+    .media-modal.open {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .modal-panel {
+      width: min(1100px, 94vw);
+      max-height: 92vh;
+      border-radius: 18px;
+      border: 1px solid #c7d8f5;
+      background: #0b1220;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, .55);
+      display: grid;
+      grid-template-rows: auto 1fr
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, .35);
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, .8)
+    }
+
+    .modal-title {
+      font-size: .92rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .modal-close {
+      border: 1px solid rgba(148, 163, 184, .42);
+      color: #e2e8f0;
+      background: transparent;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1
+    }
+
+    .modal-body {
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      background: #050b18
+    }
+
+    .modal-media {
+      max-width: 100%;
+      max-height: calc(92vh - 90px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #020617
+    }
+
+    .skills-wrap {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px
+    }
+
+    .skill-item {
+      border: 1px solid #cfe0f8;
+      background: #f4f9ff;
+      color: #13315c;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: .86rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      text-align: center
+    }
+
+    .skill-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--brand2))
+    }
+
+    .contact-card {
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+      background: linear-gradient(145deg, #fff, #f4f9ff 48%, #ebfff9)
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      color: #21314d
+    }
+
+    .contact-label {
+      min-width: 72px;
+      font-weight: 800;
+      color: #0f4eb6
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      text-align: center;
+      color: #667085;
+      font-size: .84rem
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .55s ease, transform .55s ease
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    @media (max-width:980px) {
+
+      .hero-grid,
+      .project-grid,
+      .group-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .skills-wrap {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width:780px) {
+      .hero {
+        padding-top: 56px
+      }
+
+      .hero-grid,
+      .about-grid,
+      .project-grid,
+      .group-grid,
+      .skills-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .hero-card {
+        padding: 22px
+      }
+    }
+  </style>
+</head>
+
+<body class="grain">
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top">PARK JIHOON / ANIMATOR</a>
+      <ul class="nav-links">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">기술스택</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid reveal">
+        <article class="hero-card">
+          <span class="kicker">Motion & Character Animator</span>
+          <h1>감정이 보이는 움직임을 만드는<br><span class="highlight highlight-name">애니메이터 박지훈</span>입니다.</h1>
+          <p>캐릭터 연출, 스파인 애니메이션, 이펙트 제작을 중심으로 게임 플레이의 몰입감을 높이는 모션을 만듭니다.</p>
+          <ul class="pill-list">
+            <li>Spine 2D Animation</li>
+            <li>Character Acting</li>
+            <li>UI Motion</li>
+            <li>VFX Timing</li>
+          </ul>
+        </article>
+        <aside class="hero-card">
+          <div class="metric-grid">
+            <div class="metric"><strong>200+</strong><span>Media Samples</span></div>
+            <div class="metric"><strong>2D</strong><span>Character Focused</span></div>
+            <div class="metric"><strong>Spine</strong><span>Rigging / Acting</span></div>
+            <div class="metric"><strong>Game</strong><span>In-game Production</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>소개</h2>
+          <p class="sub">컨셉 이해부터 최종 모션 품질까지 책임지는 작업 방식</p>
+        </div>
+        <article class="about-card reveal">
+          <p>캐릭터의 성격과 상황을 타이밍과 리듬으로 전달하는 애니메이션을 지향합니다.<br></p>
+          <div class="about-grid">
+            <div class="about-item">
+              <h3>연출 중심 제작</h3>
+              <p>포즈, 속도, 간격 조절로 감정을 정확하게 전달합니다.</p>
+            </div>
+            <div class="about-item">
+              <h3>협업 적응력</h3>
+              <p>기획, 아트, 개발과 긴밀하게 소통하며 수정 사이클을 단축합니다.</p>
+            </div>
+            <div class="about-item">
+              <h3>일관된 퀄리티</h3>
+              <p>캐릭터와 이펙트, UI 무드의 톤을 하나로 맞춥니다.</p>
+            </div>
+            <div class="about-item">
+              <h3>실무형 파이프라인</h3>
+              <p>파일 구조와 네이밍을 체계화해 재사용성을 높입니다.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>프로젝트</h2>
+          <p class="sub">카테고리별로 영상과 이미지를 확인할 수 있습니다</p>
+        </div>
+        <div class="toolbar reveal" id="categoryFilters"></div>
+        <div class="toolbar reveal" id="spineSubFilters" style="display:none;"></div>
+        <p class="count-line reveal" id="mediaCount"></p>
+        <div class="project-grid" id="projectGrid"></div>
+        <div class="empty-state" id="emptyState">선택한 조건에 맞는 파일이 없습니다.</div>
+        <div class="more-wrap"><button class="more-btn" id="loadMoreBtn" type="button" style="display:none;">더
+            보기</button></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>기술스택</h2>
+          <p class="sub">실무 제작에 자주 사용하는 도구</p>
+        </div>
+        <article class="skills-wrap reveal">
+          <div class="skill-item"><span class="skill-icon">Ps</span><span>포토샵</span></div>
+          <div class="skill-item"><span class="skill-icon">Ai</span><span>일러스트레이터</span></div>
+          <div class="skill-item"><span class="skill-icon">Sp</span><span>스파인</span></div>
+          <div class="skill-item"><span class="skill-icon">U</span><span>유니티</span></div>
+          <div class="skill-item"><span class="skill-icon">Ae</span><span>에프터이펙트</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>연락처</h2>
+          <p class="sub">채용 및 협업 문의 환영합니다</p>
+        </div>
+        <article class="contact-card reveal">
+          <div class="contact-row"><span class="contact-label">이름</span><span>박지훈</span></div>
+          <div class="contact-row"><span class="contact-label">이메일</span><span>pjhkig001@gmail.com</span></div>
+          <div class="contact-row"><span class="contact-label">전화</span><span>010-4743-7333</span></div>
+          <div class="contact-row"><span class="contact-label">메모</span><span>원하는 포지션/프로젝트 정보를 함께 보내주시면 빠르게
+              회신드립니다.</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="media-modal" id="mediaModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="미디어 확대 보기">
+      <div class="modal-head">
+        <p class="modal-title" id="modalTitle">Media</p>
+        <button class="modal-close" id="modalClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">&copy; <span id="year"></span> PARK JIHOON. All Rights Reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const categoryOrder = ["Spine", "Project", "ai", "Blender", "Effect"];
+    const mediaPaths = [
+      "ai/BR_ai_001.mp4",
+      "ai/BR_ai_002.mp4",
+      "ai/BR_ai_003.mp4",
+      "ai/BR_ai_004.mp4",
+      "ai/BR_ai_005.mp4",
+      "ai/BR_ai_006.mp4",
+      "ai/BR_ai_007.mp4",
+      "ai/BR_ai_008.mp4",
+      "ai/PCD_1_AI_1.mp4",
+      "ai/PCD_1_AI_2.mp4",
+      "ai/PCD_1_AI_3.mp4",
+      "Blender/%EC%84%AC.png",
+      "Blender/%ED%8F%AC%EC%BC%93%EB%AA%AC.gif",
+      "Effect/%EB%A7%88%EB%B2%95%EC%A7%84.mp4",
+      "Effect/%ED%8A%B8%EB%A0%88%EC%9D%BC.mp4",
+      "Effect/%ED%9E%88%ED%8A%B82.mp4",
+      "Effect/hit_01.mp4",
+      "Project/%EB%A7%88%EB%B8%94%EB%AF%B8%EC%85%98/%EB%A7%88%EB%B8%94%EB%AF%B8%EC%85%98_%EC%98%81%EC%83%81.mp4",
+      "Project/%EB%A7%88%EB%B8%94%EB%AF%B8%EC%85%98/%EB%A7%88%EB%B8%94%EB%AF%B8%EC%85%98_01.png",
+      "Project/%EB%A7%88%EB%B8%94%EB%AF%B8%EC%85%98/%EB%A7%88%EB%B8%94%EB%AF%B8%EC%85%98_02.png",
+      "Project/%EB%B0%9C%ED%82%A4%EB%A6%AC/%EB%B0%9C%ED%82%A4%EB%A6%AC_%EC%98%81%EC%83%81.mp4",
+      "Project/%EB%B0%9C%ED%82%A4%EB%A6%AC/01.png",
+      "Project/%EC%BA%90%EC%A3%BC%EC%96%BC/%EC%A0%95%EA%B8%80%EB%A7%A4%EC%B9%98/%EC%A0%95%EA%B8%80%EB%A7%A4%EC%B9%98_%EC%98%81%EC%83%81.mp4",
+      "Project/%ED%88%AC%EC%84%9D%EA%B8%B0%ED%80%98%EC%8A%A4%ED%8A%B8/%ED%88%AC%EC%84%9D%EA%B8%B0%20%ED%80%98%EC%8A%A4%ED%8A%B8%20%EC%98%81%EC%83%81.mp4",
+      "Project/%ED%88%AC%EC%84%9D%EA%B8%B0%ED%80%98%EC%8A%A4%ED%8A%B8/%ED%88%AC%EC%84%9D%EA%B8%B0%ED%80%98%EC%8A%A4%ED%8A%B8_01.png",
+      "Project/%ED%88%AC%EC%84%9D%EA%B8%B0%ED%80%98%EC%8A%A4%ED%8A%B8/%ED%88%AC%EC%84%9D%EA%B8%B0%ED%80%98%EC%8A%A4%ED%8A%B8_02.png",
+      "Spine/Character/%EA%B1%B0%EB%A0%81%EB%B1%85%EC%9D%B4%EC%95%84%EC%A4%8C%EB%A7%88/5_A_idle.gif",
+      "Spine/Character/%EA%B1%B0%EB%A0%81%EB%B1%85%EC%9D%B4%EC%95%84%EC%A4%8C%EB%A7%88/5_B_idle.gif",
+      "Spine/Character/%EA%B1%B0%EB%A0%81%EB%B1%85%EC%9D%B4%EC%95%84%EC%A4%8C%EB%A7%88/5_B_P0.gif",
+      "Spine/Character/%EA%B1%B0%EB%A0%81%EB%B1%85%EC%9D%B4%EC%95%84%EC%A4%8C%EB%A7%88/5_B_P1.gif",
+      "Spine/Character/%EA%B1%B0%EB%A0%81%EB%B1%85%EC%9D%B4%EC%95%84%EC%A4%8C%EB%A7%88/5_B_P2.gif",
+      "Spine/Character/%EA%B1%B0%EB%A0%81%EB%B1%85%EC%9D%B4%EC%95%84%EC%A4%8C%EB%A7%88/5_B_P3.gif",
+      "Spine/Character/%EA%B1%B0%EB%A0%81%EB%B1%85%EC%9D%B4%EC%95%84%EC%A4%8C%EB%A7%88/5_B_P4.gif",
+      "Spine/Character/%EA%B1%B0%EB%A0%81%EB%B1%85%EC%9D%B4%EC%95%84%EC%A4%8C%EB%A7%88/5_B_P5.gif",
+      "Spine/Character/%EA%B3%A0%EC%96%91%EC%9D%B4%EC%BA%90%EB%A6%AD%ED%84%B0/cat_action1.gif",
+      "Spine/Character/%EA%B3%A0%EC%96%91%EC%9D%B4%EC%BA%90%EB%A6%AD%ED%84%B0/cat_action2.gif",
+      "Spine/Character/%EA%B3%A0%EC%96%91%EC%9D%B4%EC%BA%90%EB%A6%AD%ED%84%B0/cat_idle.gif",
+      "Spine/Character/%EA%BD%83%EC%A7%91_%EC%97%AC%EC%A3%BC%EC%9D%B8/cafe_action1.gif",
+      "Spine/Character/%EA%BD%83%EC%A7%91_%EC%97%AC%EC%A3%BC%EC%9D%B8/cafe_action2.gif",
+      "Spine/Character/%EA%BD%83%EC%A7%91_%EC%97%AC%EC%A3%BC%EC%9D%B8/cafe_idle.gif",
+      "Spine/Character/%EB%82%98%EB%AC%B4%EC%82%AC%EC%8A%B4/Guardian_action.gif",
+      "Spine/Character/%EB%82%98%EB%AC%B4%EC%82%AC%EC%8A%B4/Guardian_action2.gif",
+      "Spine/Character/%EB%82%98%EB%AC%B4%EC%82%AC%EC%8A%B4/Guardian_idle.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_A_idle.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_B_idle.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_B_P1.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_B_P2.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_B_P3.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_B_P4.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_B_P5.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_B_P6.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_B_P7.gif",
+      "Spine/Character/%EB%86%8D%EB%B6%80/CH11_B_P8.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_A_idle.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_B_idle.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_B_P1.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_B_P2.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_B_P3.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_B_P4.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_B_P5.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_B_P6.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_B_P7.gif",
+      "Spine/Character/%EB%9D%BD%EC%BB%A4/CH8_B_P8.gif",
+      "Spine/Character/%EB%A7%B5_%EC%95%84%EC%9D%B4%EB%93%A4/kid1_idle.gif",
+      "Spine/Character/%EB%A7%B5_%EC%95%84%EC%9D%B4%EB%93%A4/kid2_idle.gif",
+      "Spine/Character/%EB%A7%B5_%EC%95%84%EC%9D%B4%EB%93%A4/kid3_idle.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_A_idle.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_idle.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_P1.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_P2.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_P3.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_P4.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_P5.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_P6.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_P7.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_P8.gif",
+      "Spine/Character/%EB%B9%84%EC%84%9C/Ch14_B_P9.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5%20%EA%B5%AC%EA%B2%BD%EA%BE%BC/bingopapa_action1.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5%20%EA%B5%AC%EA%B2%BD%EA%BE%BC/bingopapa_action2.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5%20%EA%B5%AC%EA%B2%BD%EA%BE%BC/bingopapa_idle.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5%EA%BC%AC%EB%A7%88/kid_action1.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5%EA%BC%AC%EB%A7%88/kid_action2.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5%EA%BC%AC%EB%A7%88/kid_idle.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5%ED%95%A0%EC%95%84%EB%B2%84%EC%A7%80/gramdpapa_action1.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5%ED%95%A0%EC%95%84%EB%B2%84%EC%A7%80/gramdpapa_action2.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5%ED%95%A0%EC%95%84%EB%B2%84%EC%A7%80/gramdpapa_idle.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5MC/amber_action1.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5MC/amber_action2.gif",
+      "Spine/Character/%EB%B9%99%EA%B3%A0%EC%9E%A5MC/amber_idle.gif",
+      "Spine/Character/%EC%82%AC%EB%AC%B4%EB%9D%BC%EC%9D%B4.mp4",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_A_idle.gif",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_B_idle.gif",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_B_P1.gif",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_B_P2.gif",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_B_P3.gif",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_B_P4.gif",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_B_P5.gif",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_B_P6.gif",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_B_P7.gif",
+      "Spine/Character/%EC%86%8C%EB%B0%A9%EA%B4%80/CH10_B_P8.gif",
+      "Spine/Character/%EC%96%B4%EB%A6%B0%EC%95%84%EC%9D%B4/1_A_Idle_00.gif",
+      "Spine/Character/%EC%96%B4%EB%A6%B0%EC%95%84%EC%9D%B4/1_B_Idle_00.gif",
+      "Spine/Character/%EC%96%B4%EB%A6%B0%EC%95%84%EC%9D%B4/1_B_P0.gif",
+      "Spine/Character/%EC%96%B4%EB%A6%B0%EC%95%84%EC%9D%B4/1_B_P1.gif",
+      "Spine/Character/%EC%96%B4%EB%A6%B0%EC%95%84%EC%9D%B4/1_B_P2.gif",
+      "Spine/Character/%EC%96%B4%EB%A6%B0%EC%95%84%EC%9D%B4/1_B_P3.gif",
+      "Spine/Character/%EC%96%B4%EB%A6%B0%EC%95%84%EC%9D%B4/1_B_P4.gif",
+      "Spine/Character/%EC%97%AC%EA%B0%80%EC%88%98/C6_A_Idle.gif",
+      "Spine/Character/%EC%97%AC%EA%B0%80%EC%88%98/C6_B_Idle.gif",
+      "Spine/Character/%EC%97%AC%EA%B0%80%EC%88%98/C6_B_P0.gif",
+      "Spine/Character/%EC%97%AC%EA%B0%80%EC%88%98/C6_B_P1.gif",
+      "Spine/Character/%EC%97%AC%EA%B0%80%EC%88%98/C6_B_P2.gif",
+      "Spine/Character/%EC%97%AC%EA%B0%80%EC%88%98/C6_B_P3.gif",
+      "Spine/Character/%EC%97%AC%EA%B0%80%EC%88%98/C6_B_P4.gif",
+      "Spine/Character/%EC%97%AC%EA%B0%80%EC%88%98/C6_B_P5.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/A_idle_00.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/A_idle_01.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/B_idle_00.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/B_idle_01.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/B_idle_02.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/B_P0.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/B_P1.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/B_P2.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/B_P3.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/B_P4.gif",
+      "Spine/Character/%EC%97%AC%EB%8C%80%EC%83%9D/B_P5.gif",
+      "Spine/Character/%EC%9B%B0%EC%8B%9C%EC%BD%94%EA%B8%B0/dog_action1.gif",
+      "Spine/Character/%EC%9B%B0%EC%8B%9C%EC%BD%94%EA%B8%B0/dog_action2.gif",
+      "Spine/Character/%EC%9B%B0%EC%8B%9C%EC%BD%94%EA%B8%B0/dog_idle.gif",
+      "Spine/Character/%EC%A3%BC%EC%9D%B8%EA%B3%B5%EA%BC%AC%EB%A7%88/luna_action1.gif",
+      "Spine/Character/%EC%A3%BC%EC%9D%B8%EA%B3%B5%EA%BC%AC%EB%A7%88/luna_action2.gif",
+      "Spine/Character/%EC%A3%BC%EC%9D%B8%EA%B3%B5%EA%BC%AC%EB%A7%88/luna_idle.gif",
+      "Spine/Character/3%EB%A7%A4%EC%B9%AD%20%EC%BA%90%EB%A6%AD%ED%84%B0/3%EB%A7%A4%EC%B9%AD%20%EC%BA%90%EB%A6%AD%ED%84%B0%20%EB%A6%AC%EA%B9%85.mp4",
+      "Spine/Character/3%EB%A7%A4%EC%B9%AD%20%EC%BA%90%EB%A6%AD%ED%84%B0/3%EB%A7%A4%EC%B9%AD%20%EC%BA%90%EB%A6%AD%ED%84%B0_01.mp4",
+      "Spine/Character/3%EB%A7%A4%EC%B9%AD%20%EC%BA%90%EB%A6%AD%ED%84%B0/3%EB%A7%A4%EC%B9%AD%20%EC%BA%90%EB%A6%AD%ED%84%B0_02%20%EB%A6%AC%EA%B9%85.mp4",
+      "Spine/Character/3%EB%A7%A4%EC%B9%AD%20%EC%BA%90%EB%A6%AD%ED%84%B0/3%EB%A7%A4%EC%B9%AD%20%EC%BA%90%EB%A6%AD%ED%84%B0_02.mp4",
+      "Spine/Character/cafe_%EB%82%A8%EC%82%AC%EC%9E%A5/cafe2_action1.gif",
+      "Spine/Character/cafe_%EB%82%A8%EC%82%AC%EC%9E%A5/cafe2_action2.gif",
+      "Spine/Character/cafe_%EB%82%A8%EC%82%AC%EC%9E%A5/cafe2_idle.gif",
+      "Spine/Character/pd/3_A_idle.gif",
+      "Spine/Character/pd/3_B_01.gif",
+      "Spine/Character/pd/3_B_02.gif",
+      "Spine/Character/pd/3_B_03.gif",
+      "Spine/Character/pd/3_B_04.gif",
+      "Spine/Character/pd/3_B_05.gif",
+      "Spine/Character/pd/3_B_06.gif",
+      "Spine/Character/pd/3_B_idle.gif",
+      "Spine/Character/pd/3_B_idle_02.gif",
+      "Spine/Intro/%EC%A6%99%EC%A7%9C%EA%B8%B0_%EC%9D%B8%ED%8A%B8%EB%A1%9C1.gif",
+      "Spine/Intro/%EC%A6%99%EC%A7%9C%EA%B8%B0_%EC%9D%B8%ED%8A%B8%EB%A1%9C2.gif",
+      "Spine/Object/%EA%B0%80%EC%9D%84%20%EC%BD%98%EC%84%9C%ED%8A%B8%20%EB%AC%B4%EB%8C%80.gif",
+      "Spine/Object/%EA%B1%B0%EC%8B%A4.gif",
+      "Spine/Object/%EA%B3%84%EB%8B%A8.gif",
+      "Spine/Object/%EA%B3%B5%EC%9B%90%EB%B2%A4%EC%B9%98.gif",
+      "Spine/Object/%EA%B3%BC%EC%9E%90%ED%85%90%ED%8A%B8.gif",
+      "Spine/Object/%EA%B3%BC%EC%9E%90%ED%85%90%ED%8A%B82.gif",
+      "Spine/Object/%EA%BD%83%EC%A7%91.gif",
+      "Spine/Object/%EB%82%9C%EC%9F%81%EC%9D%B4.gif",
+      "Spine/Object/%EB%8F%99%EC%83%81.gif",
+      "Spine/Object/%EB%A7%88%EB%B2%95%EC%9D%98%EC%84%B1%20%ED%85%8C%EC%9D%B4%EB%B8%94.gif",
+      "Spine/Object/%EB%A7%88%EB%B2%95%EC%9D%98%EC%B1%85%EC%83%81.gif",
+      "Spine/Object/%EB%A7%88%EB%B2%95%EC%9D%98%EC%B1%85%EC%83%812.gif",
+      "Spine/Object/%EB%B2%BD%EA%B1%B8%EC%9D%B4%EC%84%A0%EB%B0%98.gif",
+      "Spine/Object/%EB%B6%84%EC%88%98.gif",
+      "Spine/Object/%EB%B9%99%EA%B3%A0%EC%9E%A5%20%ED%85%8C%EC%9D%B4%EB%B8%94.gif",
+      "Spine/Object/%EC%84%9C%EB%9E%8D.gif",
+      "Spine/Object/%EC%84%A0%EB%B0%981.gif",
+      "Spine/Object/%EC%86%8C%ED%8C%8C.gif",
+      "Spine/Object/%EC%86%9F%EB%8B%A8%EC%A7%80.gif",
+      "Spine/Object/%EC%95%85%EB%8B%A8_%EC%82%AC%EB%9E%8C.gif",
+      "Spine/Object/%EC%95%A1%EC%83%81%EA%B3%B5%EC%9E%A5.gif",
+      "Spine/Object/%EC%97%B4%EA%B8%B0%EA%B5%AC.gif",
+      "Spine/Object/%EC%A3%BC%EB%B0%A9%ED%85%8C%EC%9D%B4%EB%B8%94.gif",
+      "Spine/Object/%EC%A3%BC%EB%B0%A9%ED%85%8C%EC%9D%B4%EB%B8%942.gif",
+      "Spine/Object/%EC%A3%BC%EB%B0%A9.gif",
+      "Spine/Object/%EC%B1%85%EC%9E%A5.gif",
+      "Spine/Object/%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC%EC%82%AC%EB%9E%8C%EB%93%A4.gif",
+      "Spine/Object/%ED%85%8C%EC%9D%B4%EB%B8%941.gif",
+      "Spine/Object/%ED%8B%B0%EB%B9%84%EB%8B%A4%EC%9D%B4.gif",
+      "Spine/Object/%ED%8F%AC%ED%86%A0%EC%A1%B4.gif",
+      "Spine/Object/%ED%94%BC%EC%95%84%EB%85%B8.gif",
+      "Spine/Object/%ED%98%B8%EB%B0%95%EB%A7%88%EC%B0%A8.gif",
+      "Spine/Object/%ED%99%94%EB%8B%A8.gif",
+      "Spine/Title/%EB%B0%9C%ED%82%A4%EB%A6%AC%20%EB%A9%94%EC%9D%B8%ED%83%80%EC%9D%B4%ED%8B%80%20%EC%9E%91%EC%97%85.mp4"
+    ];
+
+    const state = {
+      category: "Spine",
+      spineSubcategory: "",
+      page: 1,
+      pageSize: 24
+    };
+
+    const categoryFilters = document.getElementById("categoryFilters");
+    const spineSubFilters = document.getElementById("spineSubFilters");
+    const projectGrid = document.getElementById("projectGrid");
+    const mediaCount = document.getElementById("mediaCount");
+    const emptyState = document.getElementById("emptyState");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const mediaModal = document.getElementById("mediaModal");
+    const modalBody = document.getElementById("modalBody");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalClose = document.getElementById("modalClose");
+
+    const videoExt = new Set(["mp4", "webm", "mov"]);
+    const imageExt = new Set(["gif", "png", "jpg", "jpeg", "webp"]);
+    const preferredSpineSubOrder = ["Character", "Intro", "Object", "Title"];
+
+    function decodeSafe(value) {
+      try { return decodeURIComponent(value); } catch (_error) { return value; }
+    }
+
+    function makeTitle(path) {
+      const name = path.split("/").pop() || "";
+      return name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+    }
+
+    function getType(path) {
+      const ext = (path.split(".").pop() || "").toLowerCase();
+      if (videoExt.has(ext)) return "video";
+      if (imageExt.has(ext)) return "image";
+      return "etc";
+    }
+
+    const mediaItems = mediaPaths.map((path) => {
+      const category = path.split("/")[0] || "";
+      const spineSubRaw = path.split("/")[1] || "";
+      const folderRaw = path.split("/").slice(1, -1).join("/") || "root";
+      const characterGroupRaw = path.split("/")[2] || "Ungrouped";
+      const decodedPath = decodeSafe(path);
+      return {
+        path,
+        decodedPath,
+        category,
+        spineSubcategory: decodeSafe(spineSubRaw),
+        characterGroup: decodeSafe(characterGroupRaw),
+        folder: decodeSafe(folderRaw),
+        title: makeTitle(decodedPath),
+        type: getType(path)
+      };
+    }).filter((item) => categoryOrder.includes(item.category));
+
+    function countByCategory(category) {
+      return mediaItems.filter((item) => item.category === category).length;
+    }
+
+    function createFilterButton(label, key, groupKey) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn";
+      btn.dataset.group = groupKey;
+      btn.dataset.key = key;
+      btn.textContent = label;
+      return btn;
+    }
+
+    function spineSubcategories() {
+      const available = [...new Set(
+        mediaItems
+          .filter((item) => item.category === "Spine")
+          .map((item) => item.spineSubcategory)
+          .filter(Boolean)
+      )];
+      const ordered = preferredSpineSubOrder.filter((name) => available.includes(name));
+      const extras = available.filter((name) => !ordered.includes(name)).sort((a, b) => a.localeCompare(b));
+      return [...ordered, ...extras];
+    }
+
+    function countBySpineSub(sub) {
+      return mediaItems.filter((item) => item.category === "Spine" && item.spineSubcategory === sub).length;
+    }
+
+    function renderFilterButtons() {
+      categoryFilters.innerHTML = "";
+      categoryOrder.forEach((cat) => {
+        const label = `${cat} (${countByCategory(cat)})`;
+        const btn = createFilterButton(label, cat, "category");
+        if (state.category === cat) btn.classList.add("active");
+        categoryFilters.appendChild(btn);
+      });
+
+      if (state.category !== "Spine") {
+        spineSubFilters.style.display = "none";
+        spineSubFilters.innerHTML = "";
+        return;
+      }
+
+      const subs = spineSubcategories();
+      if (subs.length === 0) {
+        state.spineSubcategory = "";
+        spineSubFilters.style.display = "none";
+        spineSubFilters.innerHTML = "";
+        return;
+      }
+
+      if (!subs.includes(state.spineSubcategory)) {
+        state.spineSubcategory = subs[0];
+      }
+
+      spineSubFilters.style.display = "flex";
+      spineSubFilters.innerHTML = "";
+      subs.forEach((sub) => {
+        const label = `${sub} (${countBySpineSub(sub)})`;
+        const btn = createFilterButton(label, sub, "spine-sub");
+        if (state.spineSubcategory === sub) btn.classList.add("active");
+        spineSubFilters.appendChild(btn);
+      });
+    }
+
+    function filteredItems() {
+      let items = mediaItems.filter((item) => item.category === state.category);
+      if (state.category === "Spine") {
+        items = items.filter((item) => item.spineSubcategory === state.spineSubcategory);
+      }
+      return items;
+    }
+
+    function mediaNode(item) {
+      if (item.type === "video") {
+        return `<video class="media" muted playsinline preload="metadata" src="${item.path}"></video>`;
+      }
+      return `<img class="media" loading="lazy" src="${item.path}" alt="${item.title}">`;
+    }
+
+    function renderCards() {
+      const all = filteredItems();
+      const visibleCount = state.page * state.pageSize;
+      const showing = all.slice(0, visibleCount);
+      const isSpineCharacterView = state.category === "Spine" && state.spineSubcategory === "Character";
+
+      mediaCount.textContent = `총 ${all.length}개 중 ${showing.length}개 표시`;
+      emptyState.style.display = all.length === 0 ? "block" : "none";
+
+      const renderCard = (item) => `
+        <article class="media-card" data-src="${item.path}" data-type="${item.type}" data-title="${item.title}">
+          ${mediaNode(item)}
+        </article>
+      `;
+
+      if (!isSpineCharacterView) {
+        projectGrid.classList.remove("grouped");
+        projectGrid.innerHTML = showing.map((item) => renderCard(item)).join("");
+      } else {
+        projectGrid.classList.add("grouped");
+        const groups = new Map();
+        showing.forEach((item) => {
+          const key = item.characterGroup || "Ungrouped";
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(item);
+        });
+
+        const groupedHtml = Array.from(groups.entries()).map(([groupName, items]) => `
+          <section class="group-section">
+            <h3 class="group-title">${groupName}</h3>
+            <div class="group-grid">
+              ${items.map((item) => renderCard(item)).join("")}
+            </div>
+          </section>
+        `).join("");
+
+        projectGrid.innerHTML = groupedHtml;
+      }
+
+      const hasMore = all.length > showing.length;
+      loadMoreBtn.style.display = hasMore ? "inline-flex" : "none";
+    }
+
+    function renderAll() {
+      renderFilterButtons();
+      renderCards();
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (!target.classList.contains("filter-btn")) return;
+      const key = target.dataset.key;
+      const group = target.dataset.group;
+      if (!key || !group) return;
+      if (group === "category") {
+        state.category = key;
+      } else if (group === "spine-sub") {
+        state.spineSubcategory = key;
+      }
+      state.page = 1;
+      renderAll();
+    });
+
+    function closeModal() {
+      mediaModal.classList.remove("open");
+      mediaModal.setAttribute("aria-hidden", "true");
+      modalBody.innerHTML = "";
+    }
+
+    function openModal(src, type, title) {
+      const safeTitle = title || "Media";
+      modalTitle.textContent = safeTitle;
+      if (type === "video") {
+        modalBody.innerHTML = `<video class="modal-media" controls autoplay playsinline src="${src}"></video>`;
+      } else {
+        modalBody.innerHTML = `<img class="modal-media" src="${src}" alt="${safeTitle}">`;
+      }
+      mediaModal.classList.add("open");
+      mediaModal.setAttribute("aria-hidden", "false");
+    }
+
+    projectGrid.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      const card = target.closest(".media-card");
+      if (!card) return;
+      const src = card.dataset.src;
+      const type = card.dataset.type;
+      const title = card.dataset.title;
+      if (!src || !type) return;
+      openModal(src, type, title || "Media");
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      state.page += 1;
+      renderCards();
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    mediaModal.addEventListener("click", (event) => {
+      if (event.target === mediaModal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mediaModal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    renderAll();
+  </script>
+</body>
+
+</html>
+
+
+
+
